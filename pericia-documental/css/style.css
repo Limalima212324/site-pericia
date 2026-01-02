@@ -1,0 +1,177 @@
+@font-face {
+  font-family: 'Harmonic Essence';
+  src: url('../fonts/HarmonicEssence-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+/* ===== RESET BÁSICO DO NAVEGADOR ===== */
+   
+
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      background-color: #f4f6f8;
+      color: #333;
+    }
+/* CORES PERSONALIZADAS  */
+    :root {
+    /* Variáveis de cores personalizadas */
+    --primaria: #f4f6f8;
+    /* Cor primária */
+    --secundaria: #7c3aed;
+    /* Cor secundária */
+    --escuro: #333;
+    /* Cor escura */
+    --maisEscuro: #0a0f1c;
+    /* Cor mais escura */
+    --claro: #e2e8f0;
+    /* Cor clara */
+    --vidro: rgb(10, 40, 64);
+    /* Cor vidro */
+}
+
+
+    /* ESTILO GLOBAL DOS ELEMENTOS */
+
+    body {
+      background-color: #f4f6f8; /* Cor de fundo clara */
+      color: #333; /* Cor de texto escura */
+      line-height: 1.6; /* espaçamento vertical entre o tamanho do texto*/
+    }
+
+    /* MENU DE NAVEGAÇÃO */
+
+/* fazendo referencia ao div class="menu-pricipal" */
+
+    .menu-principal {
+      height: 10px; /* altura do menu */
+      background-color: #0a2a43; /* cor de fundo do menu */
+    }
+
+
+/* nav class="navegacao" */
+    .navegacao {
+      position: sticky; /* tornando a navegação fixa ao rolar a página */
+      background-color: #0a2a43; /* cor de fundo da navegação */
+      padding: 15px 40px; /* espaçamento interno da navegação */
+      width: 100%; /* largura total da navegação */
+      z-index: 100; /* garantindo que a navegação fique acima de outros elementos */
+      padding: 1rem; /* espaçamento interno */
+    top: 0;   /* fixando no topo da página */
+    }
+
+    .menu {
+    display: flex;/* Usa flexbox para layout */
+    list-style: none;/* Remove marcadores de lista */
+    gap: 3rem;/* Espaçamento entre os itens */
+    justify-content: center;/* Centraliza os itens horizontalmente */
+}
+
+.menu-link {
+    text-decoration: none;/* Remove sublinhado dos links */
+    color: var(--claro); /* Cor do texto dos links */
+    font-weight: 500;/* Peso da fonte */
+    position: relative; /* Necessário para o efeito de sublinhado */
+    padding: 0.5rem 0; /* Espaçamento interno */
+}
+
+.menu-link::after { /* aqui eu estou criando um efeito de sublinhado animado */
+    content: '';
+    height: 2px;/* Altura da linha */
+    width: 0;/* Largura inicial da linha */
+    position: absolute;/* Posição absoluta */
+    bottom: 0;/* Posiciona na parte inferior do link */
+    left: 0;/* Alinha à esquerda */
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));/* Gradiente de cores */
+    transition: width 0.5s;/* Animação suave */
+
+}
+
+.menu-link:hover::after { /* Efeito ao passar o mouse */
+    width: 100%;/* Expande a linha para a largura total do link */
+    transition: width 0.5s ease-in-out;/* Animação suave */
+}
+
+  /* nav class="navegacao"aqui é tudo que esta dentro da ul no caso as li */
+
+    .navegacao ul {
+      list-style: none; /* removendo os marcadores da lista no caso os pontinhos que ficam an frente*/ 
+      display: flex; /* usando flexbox para alinhar os itens horizontalmente */
+      justify-content: center; /* Centraliza os itens do menu */
+      gap: 25px; /* espaçamento entre os itens do menu */
+    }
+
+/* nav class="navegacao" as tags a */
+    .navegacao a {
+      color: #fff; /* cor do texto dos links */
+      text-decoration: none; /* removendo o sublinhado dos links */
+      font-weight: bold; /* deixando o texto em negrito */
+    }
+
+
+    .navegacao a:hover {
+      text-decoration: underline; /* adicionando sublinhado ao passar o mouse */
+    }
+
+    /* CABEÇALHO PRINCIPAL/MAIN */
+.foto-perfil {
+  width: 200px; /* largura da imagem */
+  height: 200px; /* altura da imagem */
+  box-shadow: 0 0 50px rgb(10, 40, 64); /* sombra ao redor da imagem */
+  border-radius: 50%; /* deixando a imagem redonda */
+  object-fit: cover; /* cobrindo toda a area da imagem */
+  margin: 30px 0 20px; /* espaço acima e abaixo */
+  border: 5px ; /* borda da imagem */
+}
+
+
+.cabecalho {
+  min-height: 100vh; /* altura mínima para cobrir a tela inteira */ 
+  background-image: url(../img/img1.png); /* imagem de fundo */
+  background-size: cover; /* cobrindo toda a área */
+  background-position: center;  /* centralizando a imagem */
+  background-repeat: no-repeat; /* não repetindo a imagem */
+
+  display: flex;              /* usando flexbox */
+  flex-direction: column;      /* 🔴 ESTAVA FALTANDO */
+  justify-content: flex-end;   /* joga o conteúdo para baixo */
+
+  color: #fff;
+  padding-bottom: 10vh;        /* distância do final da imagem */
+  font-size: 25px;          /* tamanho da fonte */
+  font-family: 'Lobster', cursive;
+}
+
+
+.cabecalho-conteudo {
+  text-align: center; /* como no print */
+  width: 100%; /* largura total */
+  padding: 0 40px; /* espaçamento interno nas laterais */
+  text-transform: capitalize; /* deixando a primeira letra maiúscula */
+  font-family: 'Lobster', cursive;
+  
+}
+
+.cabecalho h1 {
+  font-size: 36px; /* tamanho da fonte do título */
+  margin-bottom: 15px; /* espaçamento abaixo do título */
+  text-align: center; /* alinhando o texto ao centro */
+  text-transform: capitalize; /* deixando a primeira letra maiúscula */
+  font-family: 'Lobster', cursive;
+}
+
+
+.cabecalho p {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  text-transform: none; /* MUITO IMPORTANTE */
+}

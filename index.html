@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./pericia-documental/css/style.css">
+</head>
+
+<body>
+
+    <div class="menu-pricipal"></div>
+
+    <nav class="navegacao"> <!-- aqui vai ser o menu da pagina  -->
+        <ul class="menu"> <!-- criando uma lista nã ordenada para o menu -->
+            <li>
+                <a href="#home" class="menu-link">Home</a>
+            </li>
+            <li>
+                <a href="#sobre" class="menu-link">Sobre</a>
+            </li>
+
+            <li>
+                <a href="#pericias" class="menu-link">Pericias</a>
+            </li>
+
+            <li>
+                <a href="#contato" class="menu-link">Contato</a>
+            </li>
+        </ul>
+    </nav>
+
+
+    <!-- agora vai ser criada a parte principal então vamos destacar com a tag main -->
+    <main id="inicio" class="cabecalho">
+        <div class="cabecalho-conteudo">
+            <h1>Natal Garbulha Junior</h1>
+            <p>
+                Perito em Documentos Digitais. Atuamos com rigor técnico,
+                imparcialidade e tecnologia avançada na elaboração de laudos
+                periciais para fins judiciais e extrajudiciais.
+            </p>
+        </div>
+    </main>
+
+    <!-- aqui será uma caixa aonde vai ter as informações sobre mim criando entãao uma section -->
+    <section id="sobre" class="sobre"> <!-- é uma seção que serve para agrupar conteudos relacionados -->
+        <img src="./pericia-documental/img/img2.jpg" alt="fundo-documental" class="foto-perfil">
+        <h2>Sobre mim</h2>
+        <div class="sobre-mim"> <!--aqui é como se fosse uma caixinha que agrupa o conteudo relacionado sobre mim -->
+            <p class="paragrafo-sobre">
+                Sou um Perito especializado em perícias técnicas, avaliações e análises documentais.
+                Nosso trabalho é pautado pela ética, precisão e conformidade com normas técnicas,
+                oferecendo suporte confiável para decisões jurídicas, empresariais e patrimoniais.
+            </p>
+
+        </div>
+    </section>
+
+
+    <section id="certificados" class="certificados"> <!-- é uma seção que serve para agrupar conteudos relacionados -->
+        <h2>Certificados</h2>
+        <div class="sobre-mim"> <!--aqui é como se fosse uma caixinha que agrupa o conteudo relacionado sobre mim -->
+            <p class="paragrafo-sobre">
+                Sou um Perito especialziado em perícias técnicas, avaliações e análises documentais.
+                Nosso trabalho é pautado pela ética, precisão e conformidade com normas técnicas,
+                oferecendo suporte confiável para decisões jurídicas, empresariais e patrimoniais.
+            </p>
+
+        </div>
+    </section>
+
+
+
+    <!-- agora vou criar uma nova seção aonde vou colocar as perícias que eu faço -->
+    <section id="pericias" class="pericias">
+        <h2>Perícias</h2>
+        <div id="pericias-tipo" class="pericias-tipo">
+            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nam quis distinctio ut libero quibusdam non
+                alias fugit quod minus explicabo, animi aspernatur itaque eius ducimus, voluptate sit earum possimus
+                dolore, reprehenderit ratione asperiores veritatis facere dolorum? Deleniti, modi rem tempore blanditiis
+                accusamus quod magnam! Accusamus adipisci aspernatur quibusdam earum architecto. Esse accusantium
+                exercitationem quos, fugiat recusandae, eaque temporibus consequuntur ab sapiente ipsa consectetur
+                accusamus dolor labore? Ducimus natus cupiditate amet iure laudantium consectetur totam possimus nam
+                quia, animi facilis eveniet, reiciendis minus. Sequi accusantium velit nam ipsam quis eius nemo natus
+                neque illum ad excepturi voluptate beatae officiis, cumque perspiciatis?</p>
+            <div class="pericias-card" id="pericias-card">
+                <h3 class="pericia1" id="pericia1">Pericia 1 exemplo</h3>
+                <p class="descricao" id="descricao"> Lorem ipsum dolor sit, amet consectetur adipisicing elit. Eaque
+                    doloribus temporibus, architecto ipsum obcaecati ullam adipisci impedit iure omnis consequatur
+                    corrupti
+                    ut optio beatae modi qui dignissimos. At ullam reprehenderit, alias molestias explicabo animi ipsam
+                    dolorum obcaecati. Totam, cupiditate ab officiis in quos animi iste et vitae autem pariatur!
+                    Suscipit
+                    inventore dolorum ipsa neque error culpa reiciendis, eum magni qui esse impedit cum. Facere nostrum
+                    nam
+                    dolorum, ut dolorem impedit cupiditate accusamus, perspiciatis obcaecati consectetur voluptatem
+                    facilis
+                    harum magni porro temporibus neque. Consequatur vitae sunt corrupti aperiam magni laborum, explicabo
+                    ratione quis nemo nesciunt cum ab? Error nihil deserunt suscipit!
+                </p>
+            </div>
+
+        </div>
+    </section>
+    <!--agora será criada a seção de formulários utilizando o form-->
+
+
+    <section id="contato" class="contato">
+        <h2 class="contatos-titulos">Entre em Contato</h2>
+        <form class="formulario-contato" id="formulario" onsubmit="enviarWhats(event)">
+
+            <div class="grupo-form">
+                <input placeholder="Nome" class="campo-form" id="nome">
+            </div>
+
+            <div class="grupo-form">
+                <textarea placeholder="Digite sua Mensagem" class="campo-form" rows="6" id="mensagem"></textarea>
+            </div>
+
+            <button type="submit" class="botao-form">Enviar WhatsApp</button>
+        </form>
+
+    </section>
+
+
+    <script>
+
+        function enviarWhats(event) { // Função para enviar mensagem via WhatsApp
+            event.preventDefault(); // Evita o envio padrão do formulário no caso recarregar a tela
+
+            const nome = document.getElementById('nome'); // Campo de nome
+            const mensagem = document.getElementById('mensagem'); // Campo de mensagem
+            const telefone = '5543988513003'; // Substitua pelo seu número de telefone com código do país
+
+            const texto = ` Olá, meu nome é ${nome.value}. ${mensagem.value}`; // Mensagem formatada
+            const msgFormatada = encodeURIComponent(texto); // Codifica a mensagem para URL possibilitando espaçamento no texto
+
+            const url = `http://wa.me/${telefone}?text=${msgFormatada}`; // URL do WhatsApp com mensagem
+
+            window.open(url, '_blank'); // Abre o WhatsApp em uma nova aba
+        }
+
+        // console.log("url aberto com sucesso");
+
+    </script>
+</body>
+
+
+</html>
